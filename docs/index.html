@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Deep Prefix Mean Credits Stay Informative in a Small Group</title>
+<style>
+body{font:17px/1.55 Georgia,serif;max-width:760px;margin:2.2rem auto;padding:0 1rem;color:#111}
+h1{font-size:1.7rem;margin-bottom:.2rem}h2{font-size:1.15rem;margin-top:2rem;border-bottom:1px solid #ccc}
+table{border-collapse:collapse}td{border:1px solid #bbb;padding:.25rem .6rem;font:15px ui-monospace,Menlo,monospace}
+img,video{max-width:100%;height:auto}.note{background:#f4f4f4;padding:.7rem 1rem;border-left:4px solid #999}
+a{color:#0b4f9c}footer{margin-top:2.5rem;color:#555;font-size:.9rem}
+</style></head><body>
+<h1>How Deep Prefix Mean Credits Stay Informative in a Small Group</h1>
+<p>A synthetic six-step task with known per-action effects, used to show when per-sample return residuals give one action conflicting signs and how group size limits how deep child minus parent mean returns track the truth.</p>
+<p class="note">A small toy illustration on synthetic data. Inspired by Chen et al., PTGPO: Prefix Tree Group Policy Optimization (arXiv:2610.14737).
+It is not a reproduction of that paper and does not use its data or results.</p>
+<h2>What the demo does</h2><p>A toy illustration on synthetic data. One anchor state, groups of six-step binary action sequences, and an additive return with noise, so the true change in expected return revealed by each action is known exactly. Part A sweeps how much later actions matter and measures how often the per-sample residual (return minus group mean) has the opposite sign to the true first-action effect, with a large-group formula overlaid as a check. Part B sweeps group size (8, 32, 128) and reports, by depth, the share of tree edges whose parent node has at least two samples and the correlation between child minus parent mean returns and the known true increment. All numbers are computed when the script runs and written to results/results.json and results/figure.png.</p>
+<h2>What it showed (synthetic data, one toy setup)</h2>
+<table><tr><td>Steps per action sequence</td><td>6</td></tr><tr><td>Sign conflict share, later weight 0 (fraction)</td><td>0.1632</td></tr><tr><td>Sign conflict share, later weight 1 (fraction)</td><td>0.349</td></tr><tr><td>Sign conflict share, later weight 3 (fraction)</td><td>0.481</td></tr><tr><td>Formula sign conflict share, later weight 1 (fraction)</td><td>0.3473</td></tr><tr><td>Correlation with truth, depth 0, group of 8</td><td>0.6829</td></tr><tr><td>Correlation with truth, depth 3, group of 8</td><td>0.3759</td></tr><tr><td>Correlation with truth, depth 0, group of 128</td><td>0.9743</td></tr><tr><td>Correlation with truth, depth 3, group of 128</td><td>0.883</td></tr><tr><td>Share of expanded edges, depth 3, group of 8</td><td>0.6082</td></tr><tr><td>Share of expanded edges, depth 5, group of 8</td><td>0.2013</td></tr><tr><td>Share of expanded edges, depth 5, group of 128</td><td>0.9823</td></tr></table>
+<ul><li>In this toy run, when later actions had no effect on the return, 0.163 of samples had a residual whose sign conflicted with the true first-action effect.</li><li>As later actions mattered more, that conflict share rose to 0.349 at a later weight of 1.00 and to 0.481 at a later weight of 3.00.</li><li>The large-group formula tracked the simulation closely (0.347 against 0.349 at a later weight of 1.00), with a small gap at the highest weight (0.493 against 0.481).</li><li>With a group of 8, the correlation between child minus parent mean returns and the true increment fell from 0.68 at the first step to 0.26 at the last step, while the share of expanded edges fell from 1.00 to 0.20.</li><li>With a group of 128, the correlation stayed between 0.97 and 0.78 across depths, and 0.98 of edges were still expanded at the last step.</li></ul>
+<p><img src="figure.png" alt="Figure from the demo run (synthetic data)"></p>
+
+<h2>Limits</h2><ul><li>This is a toy illustration on synthetic data the code generates, with an additive return, binary actions and one anchor state. It uses none of the paper&#x27;s data or tasks.</li><li>The numbers come from a single run of the script, so they carry simulation noise and no error bars are reported.</li><li>It is not a test or reimplementation of the paper&#x27;s method. It only illustrates the idea in a simple setting.</li></ul>
+<h2>A small project we could try</h2>
+<p><strong>Mapping when prefix mean credits are well supported by a rollout group</strong>. For a fixed number of rollouts per anchor state, how deep along an action prefix do child minus parent mean returns stay a reliable per-action signal, and can simple node size statistics predict that depth before training?</p>
+<ol><li>Week 1. Extend the toy to non-additive returns, one late decisive action, larger action spaces, and a sweep of policy sharpness.</li><li>Week 2. Log prefix node sizes by depth from rollout groups on one small text environment, such as a Sokoban-style grid.</li><li>Week 3. Test whether a node size rule predicts credit-truth agreement in settings where the true increment can be computed.</li><li>Week 4. Write a short note with a map of reliable depth against group size and policy entropy, plus the code.</li></ol>
+<p><a href="proposal.pdf">Proposal as a one-page PDF</a></p>
+<h2>Code</h2><p><a href="https://github.com/aarushkandukoori/prefix-credit-depth-toy-4737">https://github.com/aarushkandukoori/prefix-credit-depth-toy-4737</a> (MIT license). Run it with
+<code>python3 src/run_demo.py</code>.</p>
+<footer>Made by Aarush Kandukoori, Carnegie Mellon University. Contact: akanduko@andrew.cmu.edu</footer>
+</body></html>

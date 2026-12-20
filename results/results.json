@@ -1,0 +1,14 @@
+{
+  "horizon": 6,
+  "conflict_lam0": 0.1632,
+  "conflict_lam1": 0.349,
+  "conflict_lam3": 0.481,
+  "conflict_formula_lam1": 0.3473,
+  "corr_d0_n8": 0.6829,
+  "corr_d3_n8": 0.3759,
+  "corr_d0_n128": 0.9743,
+  "corr_d3_n128": 0.883,
+  "cover_d3_n8": 0.6082,
+  "cover_d5_n8": 0.2013,
+  "cover_d5_n128": 0.9823
+}
